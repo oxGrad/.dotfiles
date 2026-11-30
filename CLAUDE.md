@@ -54,7 +54,7 @@ Font is JetBrains Mono / JetBrainsMono Nerd Font across terminals, waybar, and p
 
 ## Keyboard & Modifiers
 
-`lily58.v2.layout.json` is the current VIA layout for a Lily58 split keyboard (load it in VIA); `lily58.layout.json` is the previous v1 layout, kept for reverting. Keybindings across tools are designed around it:
+`lily58.v2.layout.json` is the current VIA layout for a Lily58 split keyboard (load it in VIA); `lily58.layout.json` is the previous v1 layout, kept for reverting. `lily58.v2-nonum.layout.json` is v2 with the base number row blanked (`KC_NO`), a VIA-only trial for living without it; `keymap.c` still has the row, so a flash of a build from another day brings it back. Keybindings across tools are designed around it:
 
 - Thumbs: `Alt · SYM · Super · Space | Enter · Bksp · NUM · (empty)`. SYM (layer 1, left thumb) and NUM (layer 2, right thumb: numpad on the left hand, arrows/Home/End/PgUp/PgDn on the right) are hold layers (`MO`), so numbers are typed with the hand opposite the thumb holding the layer. Holding both opens FUN through the stock firmware's tri-layer, which turns layer 3 on only while 1 and 2 are both on, so a lone `MO(3)` never works (layer 3: F1–F12 on the left; volume, play, brightness and Print Screen on the right, Reset/bootloader on the top-right letter key for flashing). SYM + Bksp is Del. The inner keys (under the OLEDs) are Print Screen (left, flameshot in sway) and `=` (right). Top-left is `` ` ``, top-right is Del.
 - Corne-ready: everything on SYM/NUM/FUN sits on the three letter rows and thumbs 2–4 (the keys a Corne has). Lily-only extras are the number row, outer thumbs, top corners and inner keys; Alt (outer left thumb) is the one base key with no Corne spot yet.
