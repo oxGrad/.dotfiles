@@ -116,32 +116,38 @@ static void render_status(void) {
     }
 }
 
-// Left: typing speed over the last 32 s (one bar per second) above Luna.
-#define GRAPH_Y 4
-#define GRAPH_H 92  // ends at y 95: Luna jumps into y 96-103. Height = wpm * 2/3 (138 wpm = top)
+// Left: typing speed over the last 30 s (one point per second) in a box above Luna.
+#define GRAPH_Y 5
+#define GRAPH_H 90  // plot y 5-94, box y 4-95: Luna jumps into y 96-103. Height = wpm * 2/3 (134 wpm = top)
+#define GRAPH_N 30  // seconds shown: one per column between the box sides at x 0 and 31
 #define GRAPH_STEP 50  // dotted guide line every 50 wpm
 static void render_graph(void) {
-    static uint8_t  hist[32];
+    static uint8_t  hist[GRAPH_N];
     static uint32_t sample_timer = 0;
     if (timer_elapsed32(sample_timer) < 1000) return;
     sample_timer = timer_read32();
     memmove(hist, hist + 1, sizeof(hist) - 1);
-    hist[31] = get_current_wpm();
-    fill_rect(0, GRAPH_Y, 32, GRAPH_H, false);
+    hist[GRAPH_N - 1] = get_current_wpm();
+    fill_rect(1, GRAPH_Y, GRAPH_N, GRAPH_H, false);
+    // 1 px box; the corner pixels stay off so it reads rounded, like the waybar islands.
+    fill_rect(1, GRAPH_Y - 1, GRAPH_N, 1, true);
+    fill_rect(1, GRAPH_Y + GRAPH_H, GRAPH_N, 1, true);
+    fill_rect(0, GRAPH_Y, 1, GRAPH_H, true);
+    fill_rect(31, GRAPH_Y, 1, GRAPH_H, true);
     for (uint8_t w = GRAPH_STEP; w * 2 / 3 < GRAPH_H; w += GRAPH_STEP) {  // guides: one dot per 4 px
-        for (uint8_t x = 1; x < 32; x += 4) oled_write_pixel(x, GRAPH_Y + GRAPH_H - 1 - w * 2 / 3, true);
+        for (uint8_t x = 3; x < 31; x += 4) oled_write_pixel(x, GRAPH_Y + GRAPH_H - 1 - w * 2 / 3, true);
     }
     // 1 px line, one point per second. Each column joins its point to the previous one so
     // steep changes stay connected. Zero speed draws nothing: the graph is blank when idle.
     uint8_t prev = 0;  // y of the previous point, 0 = none (points are always at y >= GRAPH_Y)
-    for (uint8_t x = 0; x < 32; x++) {
+    for (uint8_t x = 0; x < GRAPH_N; x++) {
         if (!hist[x]) {
             prev = 0;
             continue;
         }
         uint8_t y    = GRAPH_Y + GRAPH_H - 1 - MIN((uint16_t)hist[x] * 2 / 3, GRAPH_H - 1);
         uint8_t from = prev ? MIN(y, prev) : y, to = prev ? MAX(y, prev) : y;
-        for (uint8_t yy = from; yy <= to; yy++) oled_write_pixel(x, yy, true);
+        for (uint8_t yy = from; yy <= to; yy++) oled_write_pixel(x + 1, yy, true);
         prev = y;
     }
 }
