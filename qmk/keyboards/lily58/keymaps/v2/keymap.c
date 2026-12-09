@@ -174,6 +174,8 @@ bool oled_task_user(void) {
             return false;
         }
         if (debug_screen_on()) {
+            // The driver's own timeout resets only when the screen changes; a stuck switch stops changing it.
+            oled_on();
             render_debug_screen();
             return false;
         }
