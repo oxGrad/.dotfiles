@@ -5,8 +5,8 @@
 #include <stdint.h>
 #include <string.h>
 
-// Writes n right-aligned into out[0..width), spaces in front.
-static inline void dbg_put_num(char *out, uint8_t width, uint32_t n) {
+// Writes n right-aligned into out[0..width), spaces in front. 16-bit: 32-bit division is slow and big on AVR.
+static inline void dbg_put_num(char *out, uint8_t width, uint16_t n) {
     memset(out, ' ', width);
     do {
         out[--width] = '0' + n % 10;
@@ -48,17 +48,18 @@ static inline void dbg_fmt_hex(char out[5], uint16_t kc) {
 // "212ms", " 1.2s", "  15s", " >99s".
 static inline void dbg_fmt_hold(char out[6], uint32_t ms) {
     if (ms < 1000) {
-        dbg_put_num(out, 3, ms);
+        dbg_put_num(out, 3, (uint16_t)ms);
         out[3] = 'm';
         out[4] = 's';
     } else if (ms < 10000) {
-        out[0] = ' ';
-        out[1] = '0' + ms / 1000;
-        out[2] = '.';
-        out[3] = '0' + ms / 100 % 10;
-        out[4] = 's';
+        uint16_t m = ms;
+        out[0]     = ' ';
+        out[1]     = '0' + m / 1000;
+        out[2]     = '.';
+        out[3]     = '0' + m / 100 % 10;
+        out[4]     = 's';
     } else if (ms < 100000) {
-        dbg_put_num(out, 4, ms / 1000);
+        dbg_put_num(out, 4, (uint16_t)(ms / 1000));
         out[4] = 's';
     } else {
         memcpy(out, " >99s", 5);
