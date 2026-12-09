@@ -1,6 +1,7 @@
 // Lily58 v2 (QMK + VIA). The layers mirror ~/.dotfiles/kbd/lily58/v2.json, which
 // VIA loads at runtime; keep the two in sync when the layout changes.
-// Left OLED: WPM graph + Luna (luna.c). Right OLED: layer, WPM, held modifiers.
+// Left OLED: WPM graph + Luna (luna.c), or the debug screen (debug.c) on FUN + Y.
+// Right OLED: layer, WPM, held modifiers.
 #include QMK_KEYBOARD_H
 #include <string.h>
 
@@ -30,7 +31,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [FUN] = LAYOUT(
         _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-        _______, KC_F12 , KC_F7  , KC_F8  , KC_F9  , XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,
+        _______, KC_F12 , KC_F7  , KC_F8  , KC_F9  , XXXXXXX, QK_KB_0, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,
         _______, KC_F11 , KC_F4  , KC_F5  , KC_F6  , XXXXXXX, KC_MUTE, KC_VOLD, KC_VOLU, KC_MPLY, XXXXXXX, XXXXXXX,
         _______, KC_F10 , KC_F1  , KC_F2  , KC_F3  , XXXXXXX, _______, _______, KC_PSCR, KC_BRID, KC_BRIU, XXXXXXX, XXXXXXX, XXXXXXX,
         _______, _______, _______, _______, _______, _______, _______, _______
@@ -44,9 +45,19 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 
 #ifdef OLED_ENABLE
 void luna_space(bool pressed);
+void debug_screen_record(uint16_t keycode, keyrecord_t *record);
+void debug_screen_toggle(void);
+bool debug_screen_on(void);
+bool debug_screen_keep_awake(void);
+void render_debug_screen(void);
 
-// Luna runs on the USB (left) half, which processes every key, so Space goes straight to it.
+// Luna and the debug screen run on the USB (left) half, which processes every key.
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    debug_screen_record(keycode, record);  // first, so the debug screen shows every key, the toggle too
+    if (keycode == QK_KB_0) {
+        if (record->event.pressed) debug_screen_toggle();
+        return false;
+    }
     if (keycode == KC_SPC) luna_space(record->event.pressed);
     return true;
 }
@@ -157,9 +168,15 @@ bool oled_task_user(void) {
     if (is_keyboard_left()) {
         // Drawing turns the OLED back on (oled_driver.c), so stop drawing to let it sleep.
         static uint32_t idle_timer = 0;
-        if (get_current_wpm() > 0 || get_mods()) idle_timer = timer_read32();
+        if (get_current_wpm() > 0 || get_mods() || (debug_screen_on() && debug_screen_keep_awake())) idle_timer = timer_read32();
         if (timer_elapsed32(idle_timer) > OLED_TIMEOUT) {
             oled_off();
+            return false;
+        }
+        if (debug_screen_on()) {
+            // The driver's own timeout resets only when the screen changes; a stuck switch stops changing it.
+            oled_on();
+            render_debug_screen();
             return false;
         }
         render_graph();
