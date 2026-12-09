@@ -1,1 +1,2 @@
 mod waybar
+mod qmk

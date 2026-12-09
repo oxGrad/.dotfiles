@@ -1,4 +1,4 @@
-// Lily58 v2 (QMK + VIA). The layers mirror ~/.dotfiles/lily58.v2.layout.json, which
+// Lily58 v2 (QMK + VIA). The layers mirror ~/.dotfiles/kbd/lily58/v2.json, which
 // VIA loads at runtime; keep the two in sync when the layout changes.
 // Left OLED: WPM graph + Luna (luna.c). Right OLED: layer, WPM, held modifiers.
 #include QMK_KEYBOARD_H

@@ -10,6 +10,14 @@
 #define PERMISSIVE_HOLD
 #define QUICK_TAP_TERM 0
 
+// Auto Shift on numbers and symbols only: hold one past 175 ms for its shifted character,
+// sent once, never repeated. Letters (vim's held j/k) and Tab stay plain. To repeat a key,
+// tap it and hold it again within TAPPING_TERM.
+#define NO_AUTO_SHIFT_ALPHA
+#define NO_AUTO_SHIFT_TAB
+#define AUTO_SHIFT_REPEAT
+#define AUTO_SHIFT_NO_AUTO_REPEAT
+
 // The right OLED shows layer, mods and WPM, which live on the left (USB) half.
 #define SPLIT_LAYER_STATE_ENABLE
 #define SPLIT_MODS_ENABLE
