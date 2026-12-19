@@ -1,0 +1,266 @@
+{
+  "name": "KM40",
+  "vendorId": "0x28E9",
+  "productId": "0x3199",
+  "matrix": {
+    "rows": 4,
+    "cols": 12
+  },
+  "layouts": {
+    "keymap": [
+      [
+        {
+          "w": 1.5
+        },
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        "0,4",
+        "0,5",
+        "0,6",
+        "0,7",
+        "0,8",
+        "0,9",
+        "0,10",
+        {
+          "w": 1.5
+        },
+        "0,11"
+      ],
+      [
+        {
+          "w": 1.75
+        },
+        "1,0",
+        "1,1",
+        "1,2",
+        "1,3",
+        "1,4",
+        "1,5",
+        "1,6",
+        "1,7",
+        "1,8",
+        "1,9",
+        {
+          "w": 2.25
+        },
+        "1,11"
+      ],
+      [
+        {
+          "w": 1.25
+        },
+        "2,0",
+        "2,1",
+        "2,2",
+        "2,3",
+        "2,4",
+        "2,5",
+        "2,6",
+        "2,7",
+        "2,8",
+        "2,9",
+        "2,10",
+        {
+          "w": 1.75
+        },
+        "2,11"
+      ],
+      [
+        {
+          "w": 1.25
+        },
+        "3,0",
+        "3,1",
+        {
+          "w": 1.25
+        },
+        "3,2",
+        {
+          "w": 2.5
+        },
+        "3,5",
+        "3,8",
+        {
+          "w": 2.5
+        },
+        "3,6",
+        {
+          "w": 1.25
+        },
+        "3,9",
+        "3,10",
+        {
+          "w": 1.25
+        },
+        "3,11"
+      ]
+    ]
+  },
+  "keycodes": [
+    "qmk_lighting"
+  ],
+  "customKeycodes": [
+    {
+      "name": "USB",
+      "title": "USB Host",
+      "shortName": "USB"
+    },
+    {
+      "name": "Bluetooth Host 1",
+      "title": "Bluetooth Host 1",
+      "shortName": "BLE1"
+    },
+    {
+      "name": "Bluetooth Host 2",
+      "title": "Bluetooth Host 2",
+      "shortName": "BLE2"
+    },
+    {
+      "name": "Bluetooth Host 3",
+      "title": "Bluetooth Host 3",
+      "shortName": "BLE3"
+    },
+    {
+      "name": "2.4G",
+      "title": "2.4G Host",
+      "shortName": "2.4G"
+    },
+    {
+      "name": "Misson Control",
+      "title": "Misson Control in Mac",
+      "shortName": "Mctl"
+    },
+    {
+      "name": "Lanuch Pad",
+      "title": "Lanuch Pad in Mac",
+      "shortName": "Lpad"
+    },
+    {
+      "name": "Left Option",
+      "title": "Left Option",
+      "shortName": "Lopt"
+    },
+    {
+      "name": "Left Cmd",
+      "title": "Left Command",
+      "shortName": "Lcmd"
+    },
+    {
+      "name": "Right Cmd",
+      "title": "Right Command",
+      "shortName": "Rcmd"
+    },
+    {
+      "name": "Toggle Windowns",
+      "title": "Toggle Windowns",
+      "shortName": "Win"
+    },
+    {
+      "name": "Toggle Mac",
+      "title": "Toggle Mac",
+      "shortName": "Mac"
+    },
+    {
+      "name": "Toggle Lock Win",
+      "title": "Toggle Lock Win",
+      "shortName": "Win Lock"
+    },
+    {
+      "name": "Reset",
+      "title": "Mcu Reset",
+      "shortName": "Reset"
+    },
+    {
+      "name": "Battery Level",
+      "title": "Battery Level",
+      "shortName": "Batt"
+    },
+    {
+      "name": "Power Off",
+      "title": "Power Off",
+      "shortName": "Off"
+    }
+  ],
+  "menus": [
+    {
+      "label": "Lighting",
+      "content": [
+        {
+          "label": "Backlight",
+          "content": [
+            {
+              "label": "Brightness",
+              "type": "range",
+              "options": [
+                0,
+                255
+              ],
+              "content": [
+                "id_qmk_rgb_matrix_brightness",
+                3,
+                1
+              ]
+            },
+            {
+              "label": "Effect",
+              "type": "dropdown",
+              "content": [
+                "id_qmk_rgb_matrix_effect",
+                3,
+                2
+              ],
+              "options": [
+                "全熄All Off",
+                "单色Solid Color",
+                "呼吸Breathing",
+                "亮度条Band Val.",
+                "全循环Cycle All",
+                "左右循环Cycle Left/Right",
+                "上下循环Cycle Up/Down",
+                "彩虹Rainbow Moving Chevron",
+                "内外循环Cycle Out/In",
+                "内外双循环Cycle Out/In Dual",
+                "循环风车Cycle Pinwheel",
+                "循环螺旋Cycle Spiral",
+                "双灯塔Dual Beacon",
+                "彩虹灯塔Rainbow Beacon",
+                "热度Typing Heatmap",
+                "数字雨Digital Rain",
+                "简单按键Solid Reactive Simple",
+                "按键-联结Solid Reactive Nexus",
+                "飞溅Spash",
+                "单色飞溅Solid Splash"
+              ]
+            },
+            {
+              "showIf": "{id_qmk_rgb_matrix_effect} != 0",
+              "label": "Effect Speed",
+              "type": "range",
+              "options": [
+                0,
+                255
+              ],
+              "content": [
+                "id_qmk_rgb_matrix_effect_speed",
+                3,
+                3
+              ]
+            },
+            {
+              "showIf": "{id_qmk_rgb_matrix_effect} != 0 && ({id_qmk_rgb_matrix_effect} < 4 ||  {id_qmk_rgb_matrix_effect} == 19 || ({id_qmk_rgb_matrix_effect} > 15 && {id_qmk_rgb_matrix_effect} < 18) )",
+              "label": "Color",
+              "type": "color",
+              "content": [
+                "id_qmk_rgb_matrix_color",
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
