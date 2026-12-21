@@ -64,6 +64,13 @@ Font is JetBrains Mono / JetBrainsMono Nerd Font across terminals, waybar, and p
 - sway workspaces: Super + `a s d f g` / `q w e r t` = 1–10 (add Shift to move a window), the same keys as the tmux window bindings. Number keys are unbound in both, so it all works on a Corne. The defaults those letters displaced: launcher Super+p, fullscreen Super+m, kill Super+x, focus parent Super+u, split toggle Super+i, layout cycle Super+o, resize Super+z.
 - tmux prefix is the default `C-b` (home-row Ctrl + B, both left hand); windows 1–10 on prefix + `a s d f g` / `q w e r t`.
 
+`kbd/km40/` is for the MMD KM40, a 40% board (4x12 matrix, 44 keys, USB `28E9:3199`) on its vendor firmware; nothing in `qmk/` targets it. `via-definition.json` tells VIA what the board is; `v1.json` is the layout ported from `v2-6x3.json`, and `km40.layout.json` is the stock-style one, kept as a backup:
+
+- usevia.app has no built-in definition for the board, so load the definition once per browser profile before the layout: Settings → Show Design tab, then Design → Load Draft Definition with V2 definitions off. The `qmk_lighting` warning there is harmless (the board speaks VIA protocol 12).
+- The definition is the [community fix](https://gist.github.com/coldi1337/6438b6a58805ad274b9d7cc939acf221) of the vendor file: left spacebar is matrix `3,5`, right is `3,6`. The vendor file puts both on `3,5`, so they can't be mapped separately.
+- `v1.json` keeps BASE/SYM/NUM/FUN on layers 0–3 with the Lily58's letter rows. Bottom row: `Alt · Super · SYM · Space · Bksp · Enter · NUM · Menu · Ctrl`, with Bksp on the 1u middle key and Enter on the right spacebar, so Space and Enter mirror each other like the Lily's inner thumb keys (SYM + Bksp is Del). Super and SYM are swapped from the Lily so SYM is next to Space. The board has no keys for `'` and `\`: `'` is left of Z, `\` is SYM + X. FUN is `MO(3)` on the other layer key, so it doesn't need the tri-layer. FUN is the stock config layer (BT1–3/2.4G on `a s d f`, battery, lighting, Win Lock, Reset on both spacebars) plus F1–F12 across the top row and USB on the Ctrl/Esc key; no media keys. The two held layer keys stay `KC_TRNS` on FUN (stock has `` ` `` under NUM), so letting go can't leave FUN stuck. Modifiers for F-key combos go down before SYM + NUM, since FUN has config keys on Shift, Super, Alt and Ctrl. Layers 4–9 are the backup's, so Mac mode stays stock.
+- In the backup, layers 0–4 are the Windows set and 5–9 the Mac set. Layer 0 is the bottom layer, so a transparent key (`KC_TRNS`) there does nothing. Keep Space on at least one spacebar.
+
 ## Zsh Config Split
 
 The zsh config is split across three files that source each other in order:
