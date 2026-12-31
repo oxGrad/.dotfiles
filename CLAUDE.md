@@ -64,6 +64,13 @@ Font is JetBrains Mono / JetBrainsMono Nerd Font across terminals, waybar, and p
 - sway workspaces: Super + `a s d f g` / `q w e r t` = 1–10 (add Shift to move a window), the same keys as the tmux window bindings. Number keys are unbound in both, so it all works on a Corne. The defaults those letters displaced: launcher Super+p, fullscreen Super+m, kill Super+x, focus parent Super+u, split toggle Super+i, layout cycle Super+o, resize Super+z.
 - tmux prefix is the default `C-b` (home-row Ctrl + B, both left hand); windows 1–10 on prefix + `a s d f g` / `q w e r t`.
 
+`zmk-config/` is the ZMK firmware config for the wireless Corne 6x3 (nRF52840 controllers, built as `nice_nano_v2`), ported from `kbd/lily58/v2-6x3.json`; keep the two in sync:
+
+- Pushing a change under `zmk-config/` builds it in GitHub Actions (`.github/workflows/zmk.yml`); download the `firmware` artifact. ZMK is pinned to v0.3 in both `west.yml` and the workflow. The folder must stay at the repo root and can't be called `zmk`, since the build clones ZMK there.
+- Flash: double-tap reset on a half and copy its `.uf2` to the USB drive that appears. Keymap-only changes need just the left half, which runs the keymap. `settings_reset.uf2` on both halves clears pairings.
+- Auto Shift is the `&as <held> <tapped>` hold-tap: 175 ms, shifted character sent once, tap-then-hold repeats. Unlike QMK it also acts while Ctrl/Super/Alt is held.
+- FUN differs from the Lily: Y = USB/Bluetooth output, U I O = Bluetooth host 1-3, P = unpair the current host, and Tab is a second bootloader key (it acts on the half it is pressed on).
+
 `kbd/km40/` is for the MMD KM40, a 40% board (4x12 matrix, 44 keys, USB `28E9:3199`) on its vendor firmware; nothing in `qmk/` targets it. `via-definition.json` tells VIA what the board is; `v1.json` is the layout ported from `v2-6x3.json`, and `km40.layout.json` is the stock-style one, kept as a backup:
 
 - usevia.app has no built-in definition for the board, so load the definition once per browser profile before the layout: Settings → Show Design tab, then Design → Load Draft Definition with V2 definitions off. The `qmk_lighting` warning there is harmless (the board speaks VIA protocol 12).

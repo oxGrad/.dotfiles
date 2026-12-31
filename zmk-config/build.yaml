@@ -1,0 +1,9 @@
+# nice_nano_v2 also covers most nRF52840 Pro Micro clones; the original nice!nano v1 is nice_nano.
+include:
+  - board: nice_nano_v2
+    shield: corne_left
+  - board: nice_nano_v2
+    shield: corne_right
+  # Clears Bluetooth pairings: flash to both halves if they stop finding each other.
+  - board: nice_nano_v2
+    shield: settings_reset

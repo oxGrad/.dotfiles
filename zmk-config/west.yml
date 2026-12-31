@@ -1,0 +1,12 @@
+manifest:
+  defaults:
+    revision: v0.3  # keep in step with .github/workflows/zmk.yml
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      import: app/west.yml
+  self:
+    path: zmk-config
